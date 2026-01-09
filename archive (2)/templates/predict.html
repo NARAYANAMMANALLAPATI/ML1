@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Predict Avg Soil Moisture</h2>
+
+    <form method="POST">
+        <input type="number" step="any" name="avg_pm1" placeholder="Avg PM1" required>
+        <input type="number" step="any" name="avg_pm2" placeholder="Avg PM2" required>
+        <input type="number" step="any" name="avg_pm3" placeholder="Avg PM3" required>
+        <input type="number" step="any" name="avg_am" placeholder="Avg AM" required>
+        <input type="number" step="any" name="avg_lum" placeholder="Avg Luminosity" required>
+        <input type="number" step="any" name="avg_temp" placeholder="Avg Temperature" required>
+        <input type="number" step="any" name="avg_humd" placeholder="Avg Humidity" required>
+        <input type="number" step="any" name="avg_pres" placeholder="Avg Pressure" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h3>Predicted Avg Soil Moisture: {{ prediction }}</h3>
+    {% endif %}
+
+    <a href="/logout" class="btn">Logout</a>
+</div>
+
+</body>
+</html>
